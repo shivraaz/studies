@@ -1,0 +1,4 @@
+id;rule_name;game;source_query;source_output;summary;target_query;target_output
+1;Rule1;PB;select sum(sales_amount) as sales_amount from sales;2.0;pass;;select sales_amount from rpt_sales;2.0
+2;Rule2;SFL;select sum(sales_amount) as sales_amount from sales;5.0;fail;Mismatch(Sales Amount; Game Name)|Source(sales_amount)=5.0|Target(sales_amount)=10.0;select sales_amount from rpt_sales;10.0
+3;Rule2;All;select sum(sales_amount) as sales_amount from sales;2.0,5.0;fail;Mismatch(Sales Amount; Game Name)|Source(sales_amount,PB)=2.0|Target(sales_amount,PB)=5.0,Source(sales_amount,sfl)=5.0|Target(sales_amount,sfl)=10.0;select sales_amount from rpt_sales;5.0,10.0
